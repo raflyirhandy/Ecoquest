@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <title>EcoQuest - Quiz</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">
+
+    <link href="favicon.ico" rel="icon">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/quiz.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container-fluid p-0">
+        <nav class="navbar navbar-expand-lg bg-white navbar-light py-3 py-lg-0 px-lg-5">
+            <a href="index.html" class="navbar-brand ml-lg-3">
+                <h1 class="m-0 text-uppercase text-primary"><i class="fa fa-book-reader mr-3"></i>ECOQUEST</h1>
+            </a>
+            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="">
+                <div class="navbar-nav mx-auto py-0">
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    &nbsp;&nbsp;
+                    <a href="index.html" class="nav-item nav-link">Home</a>
+                    <a href="about.html" class="nav-item nav-link">E - Modul</a>
+                    <a href="video.html" class="nav-item nav-link">Video Pembelajaran</a>
+                    <a href="infografis.html" class="nav-item nav-link">Infografis</a>
+                    <a href="quiz.html" class="nav-item nav-link active">Quiz</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <div class="q-container">
+        <div class="d-flex align-items-center mb-3">
+            <a href="quiz.html" class="btn btn-light btn-sm rounded-pill shadow-sm" style="font-size:14px;padding:6px 16px;">
+                <i class="fas fa-arrow-left mr-1"></i> Kembali
+            </a>
+            <span class="ml-auto score-badge" id="scoreDisplay">🏆 0</span>
+        </div>
+
+        <div class="q-header">
+            <div class="q-badge badge-light" id="questionCounter">
+                <span>📝</span> Soal <span id="qNum">1</span>/<span id="qTotal">15</span>
+            </div>
+            <div class="q-progress">
+                <div class="q-progress-bar" id="progressBar" style="width:0%"></div>
+            </div>
+            <div class="timer-wrap">
+                <svg class="timer-svg" viewBox="0 0 60 60" width="60" height="60">
+                    <circle class="timer-bg" cx="30" cy="30" r="24"/>
+                    <circle class="timer-fg" id="timerCircle" cx="30" cy="30" r="24"
+                        stroke-dasharray="150.8" stroke-dashoffset="0"/>
+                </svg>
+                <div class="timer-text" id="timerText">15</div>
+            </div>
+        </div>
+
+        <div class="q-card" id="questionCard">
+            <div class="q-number">
+                <span>❓</span> Pertanyaan
+            </div>
+            <div class="q-text" id="questionText">Memuat soal...</div>
+            <div id="optionsContainer"></div>
+            <div class="q-feedback" id="feedbackText">
+                <span class="q-feedback-icon"></span>
+                <span class="q-feedback-msg"></span>
+            </div>
+        </div>
+
+        <div class="q-nav">
+            <button class="btn btn-light q-nav-btn shadow-sm" id="prevBtn" disabled>
+                <i class="fas fa-arrow-left mr-2"></i> Sebelumnya
+            </button>
+            <button class="btn q-nav-btn shadow-sm" id="nextBtn" style="background:#2878EB;color:#fff;">
+                Selanjutnya <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+            <button class="btn btn-success q-nav-btn shadow-sm d-none" id="submitBtn">
+                <i class="fas fa-check mr-2"></i> Selesai
+            </button>
+        </div>
+    </div>
+
+    <div class="r-overlay" id="resultOverlay">
+        <div class="r-card">
+            <div class="r-emoji" id="resultEmoji">🏆</div>
+            <div class="r-score" id="finalScore">0</div>
+            <div style="font-size:16px;color:#999;" id="finalTotal">dari 15 soal</div>
+            <div class="r-stars" id="finalStars">★☆☆</div>
+            <div class="r-msg" id="resultMsg"></div>
+            <hr class="my-3">
+            <div class="d-flex justify-content-center flex-wrap" style="gap:8px;">
+                <a href="quiz.html" class="btn btn-outline-secondary">
+                    <i class="fas fa-home mr-2"></i> Materi
+                </a>
+                <button class="btn btn-primary" onclick="retryQuiz()">
+                    <i class="fas fa-redo mr-2"></i> Coba Lagi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="confetti-wrap" id="confettiWrap" style="display:none;"></div>
+
+    <div class="container-fluid bg-dark text-white-50 border-top py-4"
+        style="border-color: rgba(256, 256, 256, .1) !important;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <p class="m-0">Media Pembelajaran Ekonomi &copy; <script>document.write(new Date().getFullYear())</script></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="#" class="btn btn-lg btn-primary rounded-0 btn-lg-square back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="js/main.js"></script>
+
+<script>
+// ============================================================
+// DATA SOAL — 45 soal dari 3 materi
+// ============================================================
+var materiList = [
+    {
+        name: "Pasar dan Aktivitas Ekonomi",
+        color: "#2878EB",
+        light: "#d4edda",
+        questions: [
+            { question: "Pasar adalah ....", option_a: "Tempat menyimpan barang", option_b: "Tempat bertemunya penjual dan pembeli untuk melakukan transaksi", option_c: "Tempat memproduksi barang", option_d: "Tempat distribusi barang", correct_answer: 1 },
+            { question: "Fungsi utama pasar adalah ....", option_a: "Menghasilkan barang", option_b: "Menentukan harga barang dan jasa", option_c: "Menyimpan barang", option_d: "Mengurangi kebutuhan masyarakat", correct_answer: 1 },
+            { question: "Pasar yang menjual kebutuhan sehari-hari disebut ....", option_a: "Pasar modal", option_b: "Pasar tenaga kerja", option_c: "Pasar tradisional", option_d: "Pasar uang", correct_answer: 2 },
+            { question: "Berikut yang termasuk pasar modern adalah ....", option_a: "Pasar desa", option_b: "Pasar induk", option_c: "Supermarket", option_d: "Pasar hewan", correct_answer: 2 },
+            { question: "Kegiatan ekonomi yang menghasilkan barang atau jasa disebut ....", option_a: "Distribusi", option_b: "Konsumsi", option_c: "Produksi", option_d: "Investasi", correct_answer: 2 },
+            { question: "Orang yang menggunakan barang atau jasa disebut ....", option_a: "Produsen", option_b: "Distributor", option_c: "Konsumen", option_d: "Pedagang", correct_answer: 2 },
+            { question: "Kegiatan menyalurkan barang dari produsen kepada konsumen disebut ....", option_a: "Produksi", option_b: "Distribusi", option_c: "Konsumsi", option_d: "Promosi", correct_answer: 1 },
+            { question: "Seorang petani yang menanam padi termasuk pelaku kegiatan ....", option_a: "Konsumsi", option_b: "Distribusi", option_c: "Produksi", option_d: "Perdagangan", correct_answer: 2 },
+            { question: "Pasar yang memperjualbelikan surat berharga disebut ....", option_a: "Pasar tradisional", option_b: "Pasar barang", option_c: "Pasar modal", option_d: "Pasar lokal", correct_answer: 2 },
+            { question: "Contoh kegiatan konsumsi adalah ....", option_a: "Membuat roti", option_b: "Mengirim barang ke toko", option_c: "Membeli dan memakan roti", option_d: "Menanam padi", correct_answer: 2 },
+            { question: "Berikut yang merupakan contoh pasar konkret adalah ....", option_a: "Pasar modal", option_b: "Pasar uang", option_c: "Pasar saham", option_d: "Pasar tradisional", correct_answer: 3 },
+            { question: "Tujuan utama kegiatan ekonomi adalah ....", option_a: "Mengurangi produksi", option_b: "Memenuhi kebutuhan hidup manusia", option_c: "Menambah jumlah penduduk", option_d: "Mengurangi jumlah barang", correct_answer: 1 },
+            { question: "Pasar yang pembeli dan penjualnya tidak bertemu secara langsung disebut ....", option_a: "Pasar tradisional", option_b: "Pasar konkret", option_c: "Pasar abstrak", option_d: "Pasar lokal", correct_answer: 2 },
+            { question: "Tokopedia dan Shopee merupakan contoh ....", option_a: "Pasar tradisional", option_b: "Pasar abstrak atau pasar online", option_c: "Pasar lokal", option_d: "Pasar tenaga kerja", correct_answer: 1 },
+            { question: "Urutan aktivitas ekonomi yang benar adalah ....", option_a: "Konsumsi -> Produksi -> Distribusi", option_b: "Produksi -> Distribusi -> Konsumsi", option_c: "Distribusi -> Produksi -> Konsumsi", option_d: "Konsumsi -> Distribusi -> Produksi", correct_answer: 1 }
+        ]
+    },
+    {
+        name: "Permintaan dan Penawaran",
+        color: "#28a745",
+        light: "#d4edda",
+        questions: [
+            { question: "Permintaan adalah ....", option_a: "Jumlah barang yang dijual oleh produsen pada berbagai harga", option_b: "Jumlah barang yang ingin dan mampu dibeli konsumen pada berbagai harga", option_c: "Kegiatan menyalurkan barang dari produsen ke konsumen", option_d: "Harga barang di pasar", correct_answer: 1 },
+            { question: "Hukum permintaan menyatakan bahwa ....", option_a: "Semakin tinggi harga, semakin banyak barang diminta", option_b: "Semakin rendah harga, semakin banyak barang diminta", option_c: "Harga tidak mempengaruhi jumlah barang yang diminta", option_d: "Barang langka tidak memiliki harga", correct_answer: 1 },
+            { question: "Faktor yang mempengaruhi permintaan, kecuali ....", option_a: "Harga barang itu sendiri", option_b: "Pendapatan konsumen", option_c: "Selera konsumen", option_d: "Biaya produksi", correct_answer: 3 },
+            { question: "Penawaran adalah ....", option_a: "Jumlah barang yang diinginkan konsumen", option_b: "Jumlah barang yang ingin dan mampu dijual oleh produsen pada berbagai harga", option_c: "Harga barang yang berlaku di pasar", option_d: "Kegiatan membeli barang oleh konsumen", correct_answer: 1 },
+            { question: "Hukum penawaran menyatakan bahwa ....", option_a: "Semakin tinggi harga, semakin sedikit barang ditawarkan", option_b: "Semakin tinggi harga, semakin banyak barang ditawarkan", option_c: "Semakin rendah harga, semakin banyak barang ditawarkan", option_d: "Harga tidak berpengaruh pada penawaran", correct_answer: 1 },
+            { question: "Jika harga beras naik, biasanya ....", option_a: "Jumlah beras yang diminta meningkat", option_b: "Jumlah beras yang diminta menurun", option_c: "Jumlah beras yang ditawarkan menurun", option_d: "Permintaan tidak berubah", correct_answer: 1 },
+            { question: "Jika biaya produksi suatu barang turun, biasanya ....", option_a: "Penawaran barang menurun", option_b: "Penawaran barang meningkat", option_c: "Permintaan barang menurun", option_d: "Harga barang meningkat", correct_answer: 1 },
+            { question: "Keseimbangan pasar terjadi ketika ....", option_a: "Permintaan lebih tinggi daripada penawaran", option_b: "Penawaran lebih tinggi daripada permintaan", option_c: "Jumlah permintaan sama dengan jumlah penawaran", option_d: "Harga barang sangat tinggi", correct_answer: 2 },
+            { question: "Jika harga suatu barang lebih tinggi dari harga keseimbangan, terjadi ....", option_a: "Kekurangan", option_b: "Kelebihan", option_c: "Keseimbangan", option_d: "Penurunan permintaan", correct_answer: 1 },
+            { question: "Jika pendapatan konsumen meningkat, permintaan barang normal ....", option_a: "Turun", option_b: "Naik", option_c: "Tidak berubah", option_d: "Bergantung pada harga", correct_answer: 1 },
+            { question: "Contoh faktor non-harga yang mempengaruhi permintaan adalah ....", option_a: "Harga pesaing", option_b: "Selera konsumen", option_c: "Biaya produksi", option_d: "Teknologi produksi", correct_answer: 1 },
+            { question: "Contoh faktor non-harga yang mempengaruhi penawaran adalah ....", option_a: "Harga barang pengganti", option_b: "Selera konsumen", option_c: "Biaya produksi", option_d: "Pendapatan konsumen", correct_answer: 2 },
+            { question: "Kurva permintaan biasanya ....", option_a: "Miring ke atas", option_b: "Miring ke bawah", option_c: "Horizontal", option_d: "Vertikal", correct_answer: 1 },
+            { question: "Kurva penawaran biasanya ....", option_a: "Miring ke atas", option_b: "Miring ke bawah", option_c: "Horizontal", option_d: "Vertikal", correct_answer: 0 },
+            { question: "Jika terjadi kelangkaan suatu barang, kemungkinan besar ....", option_a: "Harga akan turun", option_b: "Harga akan naik", option_c: "Penawaran meningkat", option_d: "Permintaan menurun", correct_answer: 1 }
+        ]
+    },
+    {
+        name: "Kegiatan Ekonomi",
+        color: "#F14D5D",
+        light: "#f8d7da",
+        questions: [
+            { question: "Kegiatan ekonomi yang bertujuan menghasilkan barang atau jasa disebut ....", option_a: "Konsumsi", option_b: "Distribusi", option_c: "Produksi", option_d: "Investasi", correct_answer: 2 },
+            { question: "Orang yang menggunakan barang atau jasa untuk memenuhi kebutuhan disebut ....", option_a: "Distributor", option_b: "Produsen", option_c: "Konsumen", option_d: "Investor", correct_answer: 2 },
+            { question: "Kegiatan menyalurkan barang dari produsen kepada konsumen disebut ....", option_a: "Produksi", option_b: "Konsumsi", option_c: "Distribusi", option_d: "Promosi", correct_answer: 2 },
+            { question: "Petani menanam padi untuk menghasilkan beras. Kegiatan tersebut termasuk ....", option_a: "Distribusi", option_b: "Produksi", option_c: "Konsumsi", option_d: "Perdagangan", correct_answer: 1 },
+            { question: "Berikut yang termasuk kegiatan konsumsi adalah ....", option_a: "Membuat roti di pabrik", option_b: "Menjual sayur di pasar", option_c: "Membeli dan memakan roti", option_d: "Mengirim barang ke toko", correct_answer: 2 },
+            { question: "Pihak yang menghasilkan barang atau jasa disebut ....", option_a: "Konsumen", option_b: "Produsen", option_c: "Distributor", option_d: "Pembeli", correct_answer: 1 },
+            { question: "Contoh kegiatan distribusi adalah ....", option_a: "Menjahit pakaian", option_b: "Memasak makanan", option_c: "Mengirim sembako ke toko", option_d: "Membeli buku pelajaran", correct_answer: 2 },
+            { question: "Tujuan utama kegiatan produksi adalah ....", option_a: "Menghabiskan barang", option_b: "Menyalurkan barang", option_c: "Menghasilkan barang atau jasa", option_d: "Menyimpan barang", correct_answer: 2 },
+            { question: "Seorang siswa membeli buku tulis untuk belajar. Dalam kegiatan ekonomi, siswa tersebut berperan sebagai ....", option_a: "Produsen", option_b: "Distributor", option_c: "Konsumen", option_d: "Pedagang", correct_answer: 2 },
+            { question: "Toko yang menjual barang kepada pembeli termasuk kegiatan ....", option_a: "Konsumsi", option_b: "Distribusi", option_c: "Produksi", option_d: "Ekspor", correct_answer: 1 },
+            { question: "Kegiatan ekonomi yang dilakukan untuk memenuhi kebutuhan hidup manusia disebut ....", option_a: "Kegiatan sosial", option_b: "Kegiatan budaya", option_c: "Kegiatan ekonomi", option_d: "Kegiatan politik", correct_answer: 2 },
+            { question: "Contoh produsen di bidang jasa adalah ....", option_a: "Petani", option_b: "Nelayan", option_c: "Guru", option_d: "Pembeli", correct_answer: 2 },
+            { question: "Barang hasil produksi akan sampai kepada konsumen melalui kegiatan ....", option_a: "Konsumsi", option_b: "Distribusi", option_c: "Investasi", option_d: "Promosi", correct_answer: 1 },
+            { question: "Berikut yang termasuk kegiatan produksi jasa adalah ....", option_a: "Membuat meja", option_b: "Menangkap ikan", option_c: "Mengajar di sekolah", option_d: "Membeli pakaian", correct_answer: 2 },
+            { question: "Urutan kegiatan ekonomi yang benar adalah ....", option_a: "Konsumsi -> Produksi -> Distribusi", option_b: "Distribusi -> Konsumsi -> Produksi", option_c: "Produksi -> Distribusi -> Konsumsi", option_d: "Konsumsi -> Distribusi -> Produksi", correct_answer: 2 }
+        ]
+    }
+];
+
+// ============================================================
+// LOGIKA QUIZ
+// ============================================================
+var params = new URLSearchParams(window.location.search);
+var materiIdx = parseInt(params.get('m')) || 0;
+if (materiIdx < 0 || materiIdx >= materiList.length) materiIdx = 0;
+
+var materi = materiList[materiIdx];
+var questions = materi.questions;
+var timePerQuestion = 15;
+
+// Terapkan warna materi ke CSS
+document.documentElement.style.setProperty('--q-color', materi.color);
+document.documentElement.style.setProperty('--q-light', materi.light);
+document.getElementById('nextBtn').style.background = materi.color;
+
+document.getElementById('qTotal').textContent = questions.length;
+
+var currentQuestion = 0;
+var userAnswers = new Array(questions.length).fill(null);
+var score = 0;
+var timerInterval = null;
+var timeLeft = timePerQuestion;
+var quizAnswered = false;
+var timerCircumference = 150.8;
+
+function startTimer() {
+    clearInterval(timerInterval);
+    timeLeft = timePerQuestion;
+    updateTimerDisplay();
+    document.getElementById('timerText').className = 'timer-text';
+    timerInterval = setInterval(function() {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 3) {
+            document.getElementById('timerText').classList.add('danger');
+        } else if (timeLeft <= 5) {
+            document.getElementById('timerText').classList.add('warning');
+        }
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            if (!quizAnswered) handleTimeOut();
+        }
+    }, 1000);
+}
+
+function updateTimerDisplay() {
+    document.getElementById('timerText').textContent = timeLeft;
+    var offset = timerCircumference - (timeLeft / timePerQuestion) * timerCircumference;
+    var circle = document.getElementById('timerCircle');
+    circle.setAttribute('stroke-dashoffset', offset);
+    if (timeLeft <= 3) {
+        circle.setAttribute('stroke', '#e74c3c');
+    } else if (timeLeft <= 5) {
+        circle.setAttribute('stroke', '#e67e22');
+    } else {
+        circle.setAttribute('stroke', '#2878EB');
+    }
+}
+
+function handleTimeOut() {
+    var q = questions[currentQuestion];
+    var labels = ['A','B','C','D'];
+    var opts = document.querySelectorAll('.opt-btn');
+    opts.forEach(function(o) { o.classList.add('disabled'); });
+    opts[q.correct_answer].classList.add('correct');
+    showFeedback(false, '⏰', 'Waktu habis! Jawaban: ' + labels[q.correct_answer]);
+    document.getElementById('nextBtn').disabled = false;
+    quizAnswered = true;
+}
+
+function loadQuestion(index) {
+    quizAnswered = false;
+    var q = questions[index];
+    var labels = ['A','B','C','D'];
+    var opts = [q.option_a, q.option_b, q.option_c, q.option_d];
+    var letterClasses = ['letter-a','letter-b','letter-c','letter-d'];
+
+    document.getElementById('qNum').textContent = index + 1;
+    document.getElementById('questionText').textContent = q.question;
+
+    var pct = (index / questions.length) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+
+    var container = document.getElementById('optionsContainer');
+    container.innerHTML = '';
+    opts.forEach(function(opt, i) {
+        var btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        if (userAnswers[index] !== null) {
+            btn.classList.add('disabled');
+            if (i === q.correct_answer) btn.classList.add('correct');
+            else if (i === userAnswers[index] && i !== q.correct_answer) btn.classList.add('wrong');
+        }
+        btn.innerHTML = '<span class="opt-letter ' + letterClasses[i] + '">' + labels[i] + '</span><span>' + opt + '</span>';
+        btn.onclick = function() { selectOption(index, i); };
+        container.appendChild(btn);
+    });
+
+    var fb = document.getElementById('feedbackText');
+    fb.className = 'q-feedback';
+    fb.style.display = 'none';
+    fb.querySelector('.q-feedback-icon').textContent = '';
+    fb.querySelector('.q-feedback-msg').textContent = '';
+
+    if (userAnswers[index] !== null) {
+        var correct = userAnswers[index] === q.correct_answer;
+        var icon = correct ? '✅' : '❌';
+        var msg = correct ? 'Benar! 🎉' : 'Salah! 😅';
+        showFeedback(correct, icon, msg);
+        quizAnswered = true;
+        clearInterval(timerInterval);
+    }
+
+    document.getElementById('prevBtn').disabled = (index === 0);
+    var isLast = (index === questions.length - 1);
+    document.getElementById('nextBtn').classList.toggle('d-none', isLast);
+    document.getElementById('submitBtn').classList.toggle('d-none', !isLast);
+    document.getElementById('nextBtn').disabled = true;
+
+    if (userAnswers[index] === null) startTimer();
+}
+
+function selectOption(index, selected) {
+    if (userAnswers[index] !== null || quizAnswered) return;
+    clearInterval(timerInterval);
+    var q = questions[index];
+    var opts = document.querySelectorAll('.opt-btn');
+    opts.forEach(function(o) { o.classList.add('disabled'); });
+    var correct = (selected === q.correct_answer);
+    opts[selected].classList.add(correct ? 'correct' : 'wrong');
+    if (selected !== q.correct_answer) opts[q.correct_answer].classList.add('correct');
+    userAnswers[index] = selected;
+    if (correct) {
+        score++;
+        document.getElementById('scoreDisplay').textContent = '🏆 ' + score;
+    }
+    var icon = correct ? '✅' : '❌';
+    var msg = correct ? 'Benar! 🎉' : 'Salah! 😅';
+    showFeedback(correct, icon, msg);
+    document.getElementById('nextBtn').disabled = false;
+    quizAnswered = true;
+}
+
+function showFeedback(correct, icon, msg) {
+    var fb = document.getElementById('feedbackText');
+    fb.className = 'q-feedback show ' + (correct ? 'correct' : 'wrong');
+    fb.querySelector('.q-feedback-icon').textContent = icon;
+    fb.querySelector('.q-feedback-msg').textContent = msg;
+}
+
+document.getElementById('prevBtn').addEventListener('click', function() {
+    if (currentQuestion > 0) {
+        currentQuestion--;
+        document.getElementById('nextBtn').disabled = true;
+        loadQuestion(currentQuestion);
+    }
+});
+document.getElementById('nextBtn').addEventListener('click', function() {
+    if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        document.getElementById('nextBtn').disabled = true;
+        loadQuestion(currentQuestion);
+    }
+});
+document.getElementById('submitBtn').addEventListener('click', function() {
+    var unanswered = userAnswers.some(function(a) { return a === null; });
+    if (unanswered && !confirm('Masih ada soal yang belum dijawab. Tetap selesai?')) return;
+    showResult();
+});
+
+function showResult() {
+    clearInterval(timerInterval);
+    var total = questions.length;
+    var pct = Math.round((score / total) * 100);
+    var stars = 0;
+    if (pct >= 90) stars = 3;
+    else if (pct >= 70) stars = 2;
+    else if (pct >= 50) stars = 1;
+
+    var ss = '';
+    for (var s = 0; s < 3; s++) ss += (s < stars) ? '⭐' : '☆';
+
+    var emoji = '🏆';
+    var msg = '';
+    if (pct >= 90) {
+        emoji = '🏆';
+        msg = 'Luar biasa! Kamu hebat banget! 🎉';
+    } else if (pct >= 70) {
+        emoji = '🥈';
+        msg = 'Bagus! Tingkatkan lagi ya! 💪';
+    } else if (pct >= 50) {
+        emoji = '🥉';
+        msg = 'Cukup baik, semangat belajar! 📚';
+    } else {
+        emoji = '😅';
+        msg = 'Ayo coba lagi, kamu pasti bisa! 🚀';
+    }
+
+    document.getElementById('resultEmoji').textContent = emoji;
+    document.getElementById('finalScore').textContent = score;
+    document.getElementById('finalTotal').textContent = 'dari ' + total + ' soal';
+    document.getElementById('finalStars').textContent = ss;
+    document.getElementById('resultMsg').textContent = msg;
+    document.getElementById('resultOverlay').classList.add('show');
+
+    if (stars >= 2) showConfetti();
+
+    try {
+        var p = JSON.parse(localStorage.getItem('ecoquest_progress_' + materiIdx)) || {};
+        p.completed = true;
+        p.score = score;
+        p.total = total;
+        p.stars = stars;
+        localStorage.setItem('ecoquest_progress_' + materiIdx, JSON.stringify(p));
+    } catch (e) {}
+}
+
+function retryQuiz() {
+    document.getElementById('resultOverlay').classList.remove('show');
+    document.getElementById('confettiWrap').style.display = 'none';
+    document.getElementById('confettiWrap').innerHTML = '';
+    currentQuestion = 0;
+    userAnswers = new Array(questions.length).fill(null);
+    score = 0;
+    quizAnswered = false;
+    document.getElementById('scoreDisplay').textContent = '🏆 0';
+    document.getElementById('nextBtn').disabled = true;
+    document.getElementById('progressBar').style.width = '0%';
+    loadQuestion(0);
+}
+
+function showConfetti() {
+    var wrap = document.getElementById('confettiWrap');
+    wrap.style.display = 'block';
+    wrap.innerHTML = '';
+    var colors = ['#2878EB','#F14D5D','#27AE60','#F39C12','#8E44AD','#1ABC9C','#e74c3c','#fdc830'];
+    for (var i = 0; i < 60; i++) {
+        var c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + '%';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.width = (Math.random() * 8 + 4) + 'px';
+        c.style.height = (Math.random() * 8 + 4) + 'px';
+        c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        c.style.animationDelay = (Math.random() * 1.5) + 's';
+        wrap.appendChild(c);
+    }
+    setTimeout(function() { wrap.style.display = 'none'; wrap.innerHTML = ''; }, 5000);
+}
+
+loadQuestion(0);
+</script>
+
+</body>
+</html>
