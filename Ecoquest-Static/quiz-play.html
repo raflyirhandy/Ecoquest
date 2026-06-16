@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="utf-8">
-    <title>EcoQuest - Quiz</title>
+    <title>EcoQuest - Petualangan Quiz</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta content="Free HTML Templates" name="keywords">
     <meta content="Free HTML Templates" name="description">
@@ -10,17 +10,171 @@
     <link href="favicon.ico" rel="icon">
 
     <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font RPG / Game -->
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;600&family=Carter+One&display=swap" rel="stylesheet">
 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-
     <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-
     <link href="css/style.css" rel="stylesheet">
-    <link href="css/quiz.css" rel="stylesheet">
+
+    <!-- OVERRIDE TEMA GAME RPG -->
+    <style>
+        body { background-color: #1a1a1a; }
+        .rpg-play-section {
+            background: radial-gradient(circle at center, #2c3e50, #0a0f14);
+            min-height: 100vh;
+            padding: 40px 15px;
+            font-family: 'Jost', sans-serif;
+            color: #fff;
+        }
+        
+        .q-container { max-width: 800px; margin: 0 auto; }
+
+        /* HEADER & SKOR (Koin) */
+        .score-badge {
+            background: rgba(0,0,0,0.6);
+            border: 2px solid #FFD700;
+            color: #FFD700;
+            font-family: 'Carter One', cursive;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px #000;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+        }
+        .btn-kembali {
+            background: #3E2723; color: white; border: 2px solid #8B5A2B;
+            font-family: 'Carter One', cursive; font-size: 14px; padding: 6px 16px;
+            border-radius: 20px; text-decoration: none; transition: 0.2s;
+        }
+        .btn-kembali:hover { background: #5C3A21; color: #FFD700; }
+
+        /* INFO BAR (Soal & Timer) */
+        .q-header {
+            display: flex; align-items: center; justify-content: space-between;
+            background: rgba(0,0,0,0.5); padding: 15px 20px; border-radius: 15px;
+            border: 2px solid #444; margin-bottom: 20px; gap: 15px;
+        }
+        .q-badge {
+            background: #222; color: #fff; font-weight: bold;
+            padding: 5px 15px; border-radius: 10px; border: 1px solid #666;
+        }
+        .q-progress {
+            flex-grow: 1; height: 12px; background: #111; border-radius: 10px;
+            overflow: hidden; border: 1px solid #333;
+        }
+        .q-progress-bar { height: 100%; background: #FFD700; transition: width 0.4s; }
+        
+        .timer-wrap { position: relative; width: 60px; height: 60px; }
+        .timer-svg { transform: rotate(-90deg); }
+        .timer-bg { fill: rgba(0,0,0,0.6); stroke: #333; stroke-width: 4; }
+        .timer-fg { fill: none; stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset 1s linear, stroke 0.3s; }
+        .timer-text {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Carter One', cursive; font-size: 1.5rem; color: #fff;
+            text-shadow: 1px 1px 3px #000;
+        }
+        .timer-text.danger { color: #e74c3c; animation: pulse 0.5s infinite alternate; }
+        @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.2); } }
+
+        /* PAPAN SOAL KAYU */
+        .wood-card {
+            background: linear-gradient(to bottom, #8B5A2B, #5C3A21);
+            border: 4px solid #3E2723; border-radius: 15px;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.8), 0 10px 20px rgba(0,0,0,0.6);
+            position: relative; padding: 30px; margin-bottom: 25px;
+        }
+        .wood-card::before {
+            content: ''; position: absolute; top: 6px; left: 6px; right: 6px; bottom: 6px;
+            border: 2px dashed rgba(255,215,0,0.3); border-radius: 10px; pointer-events: none;
+        }
+        .q-number {
+            text-align: center; font-family: 'Carter One', cursive; color: #FFD700;
+            font-size: 1.2rem; margin-bottom: 10px; text-shadow: 2px 2px 2px #000;
+        }
+        .q-text {
+            text-align: center; font-size: 1.4rem; font-weight: bold; color: #fff;
+            text-shadow: 1px 1px 3px #000; margin-bottom: 30px;
+        }
+
+        /* TOMBOL JAWABAN */
+        #optionsContainer { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        @media (max-width: 600px) { #optionsContainer { grid-template-columns: 1fr; } }
+        
+        .opt-btn {
+            background: linear-gradient(to bottom, #d4a373, #faedcd); color: #3E2723;
+            border: 3px solid #8B5A2B; border-radius: 10px; padding: 12px 15px;
+            font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.2s;
+            text-align: left; box-shadow: 0 5px 0 #8B5A2B, 0 5px 10px rgba(0,0,0,0.5);
+            display: flex; align-items: center; position: relative; z-index: 2;
+        }
+        .opt-btn:active:not(.disabled) { transform: translateY(5px); box-shadow: 0 0 0 #8B5A2B; }
+        .opt-btn:hover:not(.disabled) { filter: brightness(1.1); }
+        .opt-letter {
+            background: #8B5A2B; color: white; width: 35px; height: 35px; min-width: 35px;
+            display: flex; justify-content: center; align-items: center; 
+            border-radius: 8px; margin-right: 15px; font-family: 'Carter One', cursive;
+        }
+        
+        /* State Jawaban */
+        .opt-btn.correct { background: linear-gradient(to bottom, #2ecc71, #27ae60) !important; color: white !important; border-color: #1e8449 !important; box-shadow: 0 5px 0 #1e8449 !important; }
+        .opt-btn.correct .opt-letter { background: #1e8449 !important; }
+        .opt-btn.wrong { background: linear-gradient(to bottom, #e74c3c, #c0392b) !important; color: white !important; border-color: #922b21 !important; box-shadow: 0 5px 0 #922b21 !important; }
+        .opt-btn.wrong .opt-letter { background: #922b21 !important; }
+        .opt-btn.disabled { pointer-events: none; opacity: 0.8; }
+
+        /* FEEDBACK (Benar/Salah) */
+        .q-feedback {
+            margin-top: 20px; padding: 15px; border-radius: 10px; font-weight: bold;
+            text-align: center; font-size: 1.2rem; display: none; position: relative; z-index: 2;
+        }
+        .q-feedback.show { display: block; animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .q-feedback.correct { background: rgba(46, 204, 113, 0.2); border: 2px solid #2ecc71; color: #2ecc71; text-shadow: 1px 1px 2px #000; }
+        .q-feedback.wrong { background: rgba(231, 76, 60, 0.2); border: 2px solid #e74c3c; color: #ff7675; text-shadow: 1px 1px 2px #000; }
+        @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        /* NAVIGASI BAWAH */
+        .q-nav { display: flex; justify-content: space-between; margin-top: 20px; }
+        .q-nav-btn {
+            font-family: 'Carter One', cursive; border-radius: 10px; padding: 10px 25px;
+            font-size: 1.1rem; border: none; box-shadow: 0 4px 8px rgba(0,0,0,0.5); transition: 0.2s;
+        }
+        .q-nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-prev-game { background: #555; color: white; }
+        .btn-prev-game:hover:not(:disabled) { background: #777; }
+        .btn-next-game { color: white !important; text-shadow: 1px 1px 2px #000; }
+
+        /* OVERLAY HASIL (Kemenangan) */
+        .r-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 9999; display: flex;
+            justify-content: center; align-items: center; visibility: hidden; opacity: 0;
+            transition: 0.3s;
+        }
+        .r-overlay.show { visibility: visible; opacity: 1; }
+        .r-card {
+            background: linear-gradient(to bottom, #8B5A2B, #5C3A21);
+            border: 5px solid #FFD700; border-radius: 20px; padding: 40px 30px;
+            text-align: center; color: white; max-width: 450px; width: 90%;
+            box-shadow: 0 0 30px rgba(255,215,0,0.4), inset 0 0 20px #000;
+            transform: scale(0.8); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .r-overlay.show .r-card { transform: scale(1); }
+        .r-emoji { font-size: 5rem; line-height: 1; margin-bottom: 10px; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5)); }
+        .r-title { font-family: 'Carter One', cursive; color: #FFD700; font-size: 2rem; margin-bottom: 10px; text-shadow: 2px 2px #000; }
+        .r-score { font-size: 4rem; font-family: 'Carter One', cursive; color: #fff; text-shadow: 3px 3px 0 #000; line-height: 1; }
+        .r-stars { font-size: 2.5rem; color: #FFD700; margin: 15px 0; text-shadow: 2px 2px 4px #000; letter-spacing: 5px; }
+        .r-msg { font-size: 1.2rem; font-weight: bold; background: rgba(0,0,0,0.5); padding: 10px; border-radius: 10px; margin-bottom: 20px; }
+        
+        .confetti-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10000; overflow: hidden; }
+        .confetti { position: absolute; top: -10px; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(100vh) rotate(720deg); } }
+    </style>
 </head>
 <body>
 
+    <!-- NAVBAR BAWAAN -->
     <div class="container-fluid p-0">
         <nav class="navbar navbar-expand-lg bg-white navbar-light py-3 py-lg-0 px-lg-5">
             <a href="index.html" class="navbar-brand ml-lg-3">
@@ -45,70 +199,76 @@
         </nav>
     </div>
 
-    <div class="q-container">
-        <div class="d-flex align-items-center mb-3">
-            <a href="quiz.html" class="btn btn-light btn-sm rounded-pill shadow-sm" style="font-size:14px;padding:6px 16px;">
-                <i class="fas fa-arrow-left mr-1"></i> Kembali
-            </a>
-            <span class="ml-auto score-badge" id="scoreDisplay">🏆 0</span>
-        </div>
+    <!-- AREA GAMEPLAY UTAMA -->
+    <div class="rpg-play-section">
+        <div class="q-container">
+            <div class="d-flex align-items-center mb-4">
+                <a href="quiz.html" class="btn-kembali shadow-sm">
+                    <i class="fas fa-arrow-left mr-1"></i> MENU ARC
+                </a>
+                <span class="ml-auto score-badge" id="scoreDisplay">🪙 0</span>
+            </div>
 
-        <div class="q-header">
-            <div class="q-badge badge-light" id="questionCounter">
-                <span>📝</span> Soal <span id="qNum">1</span>/<span id="qTotal">15</span>
+            <div class="q-header">
+                <div class="q-badge" id="questionCounter">
+                    SOAL <span id="qNum">1</span> / <span id="qTotal">15</span>
+                </div>
+                <div class="q-progress">
+                    <div class="q-progress-bar" id="progressBar" style="width:0%"></div>
+                </div>
+                <div class="timer-wrap">
+                    <svg class="timer-svg" viewBox="0 0 60 60" width="60" height="60">
+                        <circle class="timer-bg" cx="30" cy="30" r="24"/>
+                        <circle class="timer-fg" id="timerCircle" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="0"/>
+                    </svg>
+                    <div class="timer-text" id="timerText">15</div>
+                </div>
             </div>
-            <div class="q-progress">
-                <div class="q-progress-bar" id="progressBar" style="width:0%"></div>
-            </div>
-            <div class="timer-wrap">
-                <svg class="timer-svg" viewBox="0 0 60 60" width="60" height="60">
-                    <circle class="timer-bg" cx="30" cy="30" r="24"/>
-                    <circle class="timer-fg" id="timerCircle" cx="30" cy="30" r="24"
-                        stroke-dasharray="150.8" stroke-dashoffset="0"/>
-                </svg>
-                <div class="timer-text" id="timerText">15</div>
-            </div>
-        </div>
 
-        <div class="q-card" id="questionCard">
-            <div class="q-number">
-                <span>❓</span> Pertanyaan
+            <div class="wood-card" id="questionCard">
+                <div class="q-number">
+                    <i class="fas fa-scroll"></i> TANTANGAN
+                </div>
+                <div class="q-text" id="questionText">Memuat soal petualangan...</div>
+                
+                <div id="optionsContainer"></div>
+                
+                <div class="q-feedback" id="feedbackText">
+                    <span class="q-feedback-icon"></span>
+                    <span class="q-feedback-msg"></span>
+                </div>
             </div>
-            <div class="q-text" id="questionText">Memuat soal...</div>
-            <div id="optionsContainer"></div>
-            <div class="q-feedback" id="feedbackText">
-                <span class="q-feedback-icon"></span>
-                <span class="q-feedback-msg"></span>
-            </div>
-        </div>
 
-        <div class="q-nav">
-            <button class="btn btn-light q-nav-btn shadow-sm" id="prevBtn" disabled>
-                <i class="fas fa-arrow-left mr-2"></i> Sebelumnya
-            </button>
-            <button class="btn q-nav-btn shadow-sm" id="nextBtn" style="background:#2878EB;color:#fff;">
-                Selanjutnya <i class="fas fa-arrow-right ml-2"></i>
-            </button>
-            <button class="btn btn-success q-nav-btn shadow-sm d-none" id="submitBtn">
-                <i class="fas fa-check mr-2"></i> Selesai
-            </button>
+            <div class="q-nav">
+                <button class="q-nav-btn btn-prev-game" id="prevBtn" disabled>
+                    <i class="fas fa-arrow-left mr-2"></i> KEMBALI
+                </button>
+                <button class="q-nav-btn btn-next-game" id="nextBtn" style="background:#2878EB;">
+                    LANJUT <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+                <button class="q-nav-btn btn-success d-none" id="submitBtn" style="font-family: 'Carter One';">
+                    <i class="fas fa-check-circle mr-2"></i> SELESAI
+                </button>
+            </div>
         </div>
     </div>
 
+    <!-- OVERLAY HASIL AKHIR -->
     <div class="r-overlay" id="resultOverlay">
         <div class="r-card">
+            <div class="r-title">PETUALANGAN SELESAI!</div>
             <div class="r-emoji" id="resultEmoji">🏆</div>
             <div class="r-score" id="finalScore">0</div>
-            <div style="font-size:16px;color:#999;" id="finalTotal">dari 15 soal</div>
+            <div style="font-size:16px;color:#ddd;" id="finalTotal">dari 15 soal</div>
             <div class="r-stars" id="finalStars">★☆☆</div>
             <div class="r-msg" id="resultMsg"></div>
-            <hr class="my-3">
-            <div class="d-flex justify-content-center flex-wrap" style="gap:8px;">
-                <a href="quiz.html" class="btn btn-outline-secondary">
-                    <i class="fas fa-home mr-2"></i> Materi
+            
+            <div class="d-flex justify-content-center mt-4" style="gap:15px;">
+                <a href="quiz.html" class="btn btn-secondary" style="font-family:'Carter One'; border-radius:10px;">
+                    <i class="fas fa-map mr-2"></i> MAP ARC
                 </a>
-                <button class="btn btn-primary" onclick="retryQuiz()">
-                    <i class="fas fa-redo mr-2"></i> Coba Lagi
+                <button class="btn btn-warning" onclick="retryQuiz()" style="font-family:'Carter One'; border-radius:10px;">
+                    <i class="fas fa-redo mr-2"></i> ULANGI
                 </button>
             </div>
         </div>
@@ -116,6 +276,7 @@
 
     <div class="confetti-wrap" id="confettiWrap" style="display:none;"></div>
 
+    <!-- FOOTER BAWAAN -->
     <div class="container-fluid bg-dark text-white-50 border-top py-4"
         style="border-color: rgba(256, 256, 256, .1) !important;">
         <div class="container">
@@ -127,8 +288,6 @@
         </div>
     </div>
 
-    <a href="#" class="btn btn-lg btn-primary rounded-0 btn-lg-square back-to-top"><i class="fa fa-angle-double-up"></i></a>
-
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
     <script src="lib/easing/easing.min.js"></script>
@@ -137,6 +296,7 @@
     <script src="lib/owlcarousel/owl.carousel.min.js"></script>
     <script src="js/main.js"></script>
 
+<!-- JAVASCRIPT QUIZ ASLI (TIDAK ADA YANG DIUBAH LOGIKANYA) -->
 <script>
 // ============================================================
 // DATA SOAL — 45 soal dari 3 materi
@@ -221,7 +381,6 @@ var materi = materiList[materiIdx];
 var questions = materi.questions;
 var timePerQuestion = 15;
 
-// Terapkan warna materi ke CSS
 document.documentElement.style.setProperty('--q-color', materi.color);
 document.documentElement.style.setProperty('--q-light', materi.light);
 document.getElementById('nextBtn').style.background = materi.color;
@@ -266,7 +425,7 @@ function updateTimerDisplay() {
     } else if (timeLeft <= 5) {
         circle.setAttribute('stroke', '#e67e22');
     } else {
-        circle.setAttribute('stroke', '#2878EB');
+        circle.setAttribute('stroke', '#FFD700'); /* Warna timer default kuning gold */
     }
 }
 
@@ -276,7 +435,7 @@ function handleTimeOut() {
     var opts = document.querySelectorAll('.opt-btn');
     opts.forEach(function(o) { o.classList.add('disabled'); });
     opts[q.correct_answer].classList.add('correct');
-    showFeedback(false, '⏰', 'Waktu habis! Jawaban: ' + labels[q.correct_answer]);
+    showFeedback(false, '⏰', 'Waktu habis! Jawaban yang benar: ' + labels[q.correct_answer]);
     document.getElementById('nextBtn').disabled = false;
     quizAnswered = true;
 }
@@ -318,7 +477,7 @@ function loadQuestion(index) {
     if (userAnswers[index] !== null) {
         var correct = userAnswers[index] === q.correct_answer;
         var icon = correct ? '✅' : '❌';
-        var msg = correct ? 'Benar! 🎉' : 'Salah! 😅';
+        var msg = correct ? 'Tepat Sekali! 🎉' : 'Sayang Sekali! 😅';
         showFeedback(correct, icon, msg);
         quizAnswered = true;
         clearInterval(timerInterval);
@@ -345,10 +504,10 @@ function selectOption(index, selected) {
     userAnswers[index] = selected;
     if (correct) {
         score++;
-        document.getElementById('scoreDisplay').textContent = '🏆 ' + score;
+        document.getElementById('scoreDisplay').textContent = '🪙 ' + score;
     }
     var icon = correct ? '✅' : '❌';
-    var msg = correct ? 'Benar! 🎉' : 'Salah! 😅';
+    var msg = correct ? 'Tepat Sekali! 🎉' : 'Sayang Sekali! 😅';
     showFeedback(correct, icon, msg);
     document.getElementById('nextBtn').disabled = false;
     quizAnswered = true;
@@ -397,21 +556,21 @@ function showResult() {
     var msg = '';
     if (pct >= 90) {
         emoji = '🏆';
-        msg = 'Luar biasa! Kamu hebat banget! 🎉';
+        msg = 'Luar biasa! Kau adalah Ahli Ekonomi sejati! 🎉';
     } else if (pct >= 70) {
         emoji = '🥈';
-        msg = 'Bagus! Tingkatkan lagi ya! 💪';
+        msg = 'Hebat! Terus pertajam ilmumu kapten! 💪';
     } else if (pct >= 50) {
         emoji = '🥉';
-        msg = 'Cukup baik, semangat belajar! 📚';
+        msg = 'Cukup baik, semangat belajar lagi! 📚';
     } else {
-        emoji = '😅';
-        msg = 'Ayo coba lagi, kamu pasti bisa! 🚀';
+        emoji = '☠️';
+        msg = 'Jangan menyerah! Coba baca modulnya lagi! 🚀';
     }
 
     document.getElementById('resultEmoji').textContent = emoji;
     document.getElementById('finalScore').textContent = score;
-    document.getElementById('finalTotal').textContent = 'dari ' + total + ' soal';
+    document.getElementById('finalTotal').textContent = 'dari ' + total + ' tantangan';
     document.getElementById('finalStars').textContent = ss;
     document.getElementById('resultMsg').textContent = msg;
     document.getElementById('resultOverlay').classList.add('show');
@@ -436,7 +595,7 @@ function retryQuiz() {
     userAnswers = new Array(questions.length).fill(null);
     score = 0;
     quizAnswered = false;
-    document.getElementById('scoreDisplay').textContent = '🏆 0';
+    document.getElementById('scoreDisplay').textContent = '🪙 0';
     document.getElementById('nextBtn').disabled = true;
     document.getElementById('progressBar').style.width = '0%';
     loadQuestion(0);
