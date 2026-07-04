@@ -10052,14 +10052,193 @@ h6,
     border-radius: 25px;
     box-shadow: 0 5px 25px rgba(0,0,0,0.08);
 }
-.navbar-nav .nav-link{
-    padding: 30px 15px;
-    font-weight: 600;
+
+/* BRAND LOGO - CUTE FONT */
+.navbar-brand h1 {
+    font-family: 'Fredoka', 'Quicksand', sans-serif !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px;
+    font-size: 1.85rem;
 }
 
-.navbar-collapse{
-    justify-content: center !important;
+.navbar-brand h1 i {
+    color: #2878EB;
+    transform: rotate(-5deg);
+    display: inline-block;
+    transition: transform 0.3s ease;
 }
+
+.navbar-brand:hover h1 i {
+    transform: rotate(10deg) scale(1.15);
+}
+
+/* BOXED NAVIGATION BUTTONS */
+.navbar-nav {
+    gap: 8px;
+    padding: 10px 0;
+}
+
+.navbar-nav .nav-link {
+    display: inline-block;
+    padding: 10px 22px !important;
+    margin: 4px 4px;
+    background: #F0F6FF;
+    border: 2px solid #D2E4FF;
+    border-radius: 14px;
+    color: #2878EB !important;
+    font-family: 'Fredoka', 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(40, 120, 235, 0.08);
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    background: linear-gradient(135deg, #2878EB, #1D5BBF) !important;
+    color: #FFFFFF !important;
+    border-color: #2878EB !important;
+    box-shadow: 0 6px 16px rgba(40, 120, 235, 0.3);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        margin-top: 10px;
+        border: 2px solid #E3EEFF;
+    }
+    .navbar-nav {
+        flex-direction: column;
+        width: 100%;
+        gap: 6px;
+    }
+    .navbar-nav .nav-link {
+        width: 100%;
+        display: block;
+        margin: 3px 0;
+        padding: 12px 18px !important;
+        font-size: 1rem;
+    }
+}
+
+/* HERO ANIMATED ILLUSTRATION */
+.hero-illustration-container {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    margin: 20px 0;
+}
+
+.hero-illustration-img {
+    max-width: 100%;
+    height: auto;
+    max-height: 380px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(40, 120, 235, 0.18);
+    animation: floatHero 4s ease-in-out infinite;
+    background: #ffffff;
+    padding: 12px;
+    border: 3px solid #E8F1FF;
+}
+
+@keyframes floatHero {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(0.8deg);
+    }
+}
+
+.hero-floating-badge {
+    position: absolute;
+    background: #ffffff;
+    padding: 8px 18px;
+    border-radius: 50px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: #2878EB;
+    border: 2px solid #E3EEFF;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: floatBadge 3.5s ease-in-out infinite alternate;
+}
+
+.badge-top-right {
+    top: -10px;
+    right: -10px;
+}
+
+.badge-bottom-left {
+    bottom: -10px;
+    left: -10px;
+    animation-delay: 1.5s;
+}
+
+@keyframes floatBadge {
+    0% {
+        transform: translateY(0px);
+    }
+    100% {
+        transform: translateY(-8px);
+    }
+}
+
+/* FOOTER WATERMARK LMS */
+.footer-container-custom {
+    position: relative;
+    overflow: hidden;
+    background-color: #120F2D !important;
+}
+
+.footer-watermark-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 6.5rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.04);
+    letter-spacing: 12px;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.footer-watermark-wrapper {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.lms-watermark-badge {
+    background: linear-gradient(135deg, #F14D5D, #D83444);
+    color: #ffffff;
+    font-family: 'Fredoka', 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 6px 18px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(241, 77, 93, 0.4);
+    text-transform: uppercase;
+}
+
 .card {
     border-radius: 15px;
     overflow: hidden;
